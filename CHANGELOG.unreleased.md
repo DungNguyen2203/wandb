@@ -20,4 +20,5 @@ Section headings should be at level 3 (e.g. `### Added`).
 
 ### Fixed
 
+- `WANDB_CONFIG_PATHS` accepts a single path or a comma-separated list of paths instead of failing settings validation in `wandb.init()` (@DungNguyen2203)
 - `wandb.Table.add_column()` no longer changes the original list of column names or other tables created from it (@dmitryduev in https://github.com/wandb/wandb/pull/13750)

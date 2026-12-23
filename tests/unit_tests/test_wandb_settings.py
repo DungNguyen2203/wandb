@@ -219,6 +219,19 @@ def test_silent():
     assert s.silent is True
 
 
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        ("example.yaml", ("example.yaml",)),
+        ("a.yaml,b.yaml", ("a.yaml", "b.yaml")),
+    ],
+)
+def test_config_paths_from_env(value, expected):
+    s = Settings()
+    s.update_from_env_vars({"WANDB_CONFIG_PATHS": value})
+    assert tuple(s.config_paths) == expected
+
+
 def test_noop():
     test_settings = Settings()
     test_settings.mode = "disabled"
